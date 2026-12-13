@@ -71,6 +71,5 @@ budgets, competition, or employee experience.
 - Weak predictions: The logistic regression model performed only slightly better than random guessing, meaning its predictions are not always reliable.
 - Correlation does not prove causation: Just because more sales activities are associated with higher odds of winning does not mean that increasing sales activities will guarantee more sales.
 
-**6d:** Name one risk of acting on these predictions with real people or customers (for example, treating low-ranked people worse, or people learning they were scored). How would your team reduce it?
-
-One risk is that smaller companies may receive less attention because the ranking system prioritizes higher-value opportunities. This could cause the company to miss potential sales or damage customer relationships. To reduce this risk, the sales team should make sure all customers receive follow-ups, regardless of their ranking. The team should also regularly review the results and use the models as a guide rather than relying on them completely.
+**6d:** Name one risk of acting on these predictions with real people or customers (for example, treating low-ranked people worse, or people learning they were scored). 
+One risk is that smaller companies may receive less attention because the ranking system prioritizes higher-value opportunities. This could cause the company to miss potential sales or damage customer relationships. To reduce this risk, the sales team should make sure all customers receive follow-ups, regardless of their ranking. We would also regularly review the results and use the models as a guide rather than relying on them completely.
