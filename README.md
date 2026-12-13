@@ -28,4 +28,49 @@ Pattern 1: When comparing win rates across the Company Size (Company Size: 43.5%
 
 Pattern 2: Activities_By_Snapshot has a low but positive correlation towards Winning with 0.15 making it promising (but not strongest) for determining win rate. This low strength makes sense since sales activities are the contact point for how our firms makes transactions. However this does not give us any data on how persuasive and meaningful the deals are to our clients. Making it weaker than other relationships present in this dataset. 
 
-Pattern 3: In lead source, with a win rate ranging across 39% to 49%, there is a clear leader in performance with referrals converting the most wins. However, referrals converts from a small deal pool with the second least deal amount (count not price/dollar amount). This small channel size can be problem-matic to replicate with your every other deal, since it leverages external trust. Even so, using this lets the business focus on where conversions are most likely and helps reps prioritize what lead source to follow.s
+Pattern 3: In lead source, with a win rate ranging across 39% to 49%, there is a clear leader in performance with referrals converting the most wins. However, referrals converts from a small deal pool with the second least deal amount (count not price/dollar amount). This small channel size can be problem-matic to replicate with your every other deal, since it leverages external trust. Even so, using this lets the business focus on where conversions are most likely and helps reps prioritize what lead source to follow.
+
+PART 5: Combine the models - who do we prioritize? (Business Lead: Jeylian)
+
+1. How much more value does the ranked list reach than random selection? Is that gain large enough to justify building and using the ranking?
+The ranked list reached /$60,231,800, while random selection was expected to reach /$24,228,520. This is a difference of $36,003,280. Yes, the gain is large enough to justify using the ranking because the company can reach more value with the same amount of resources.
+
+2. Why rank by expected value (probability x value) instead of probability alone? In your track, does the ranking differ from ranking by probability? Why or why not? (Hint: look at how `Value_Weight_USD` is defined for your track in `load_track`.)
+Expected value considers both the probability of winning a deal and how much the deal is worth. The rankings differ because a deal with a lower probability of winning may still be worth more than a deal with a higher probability.
+
+3. Do the segments behave differently? Where would you focus, and where would you avoid spending effort?
+Yes, the segments behave differently. The model prioritized 1,175 Enterprise, 322 Midmarket, and 3 Small business opportunities. I would focus mainly on Enterprise customers because their deals offer greater financial value. I would spend fewer resources on Small businesses.
+
+4. Connect Parts 3 and 4: what does the numeric model tell the business that the yes/no model does not, and how would a manager use both together?
+The linear regression model predicts how much a deal may be worth, while the logistic regression model predicts how likely the company is to win the deal. A manager can use both models to identify valuable opportunities that have a good chance of being successful.
+
+5. Suggest one concrete action for the prioritized rows and one for the rest.
+For prioritized opportunities, the sales team should schedule personalized meetings with potential customers. For the remaining opportunities, the team should send automated follow-up emails to save time and resources.
+
+**PART 6: Stability check, recommendation, and limitations (Business Lead: Jeylian, whole team reviews)**
+
+**6a:** Did either model's conclusion change across runs? Did changing the test size or the random split matter more? What does this say about relying on a single test score?
+
+Neither model's overall conclusion changed across the three runs. The linear regression model continued to perform better than the baseline, while the logistic regression model performed slightly better than random guessing. Changing the random split had a greater effect on the linear regression results, while both changes had little effect on the logistic regression results. The ranking system also continued to perform better than random selection. This shows that relying on a single test score can be misleading because results can change depending on how the data is split.
+
+**6b:**
+
+Based on our results, we recommend using both the linear and logistic regression models to help the sales team decide which opportunities to prioritize.
+The linear regression model can help the company estimate the value of sales opportunities. In the original run, the model had an RMSE of $23,886.43, compared to the baseline of $36,432.57. The logistic regression model can help predict whether a sales opportunity will be won. However, its ROC AUC of 0.604 shows that it is only slightly better than random guessing.
+We recommend ranking sales opportunities based on their expected value. The ranked list reached $60,231,800, while random selection was expected to reach $24,228,520. This is a difference of $36,003,280 while using the same amount of resources.
+The stability check also showed consistent results. The original run reached 49.7% of the total value, Run A reached 49.5%, and Run B reached 48.4%. This shows that the ranking system remained useful even when the data split changed.
+The sales team should focus on providing personalized follow-ups to the top 20% of opportunities. For the remaining opportunities, the team should send automated follow-up emails to save time and resources.
+Before fully using these models, we recommend testing them on real sales data and starting with a small trial to see if they actually improve sales results.
+
+### Limitations and ethics
+**6c:** Describe at least **three** limitations.
+
+- Synthetic data: The dataset is synthetic, so it may not accurately represent real customers or sales opportunities.
+- Missing information: The dataset does not include other factors that could affect sales, such as customer 
+budgets, competition, or employee experience.
+- Weak predictions: The logistic regression model performed only slightly better than random guessing, meaning its predictions are not always reliable.
+- Correlation does not prove causation: Just because more sales activities are associated with higher odds of winning does not mean that increasing sales activities will guarantee more sales.
+
+**6d:** Name one risk of acting on these predictions with real people or customers (for example, treating low-ranked people worse, or people learning they were scored). How would your team reduce it?
+
+One risk is that smaller companies may receive less attention because the ranking system prioritizes higher-value opportunities. This could cause the company to miss potential sales or damage customer relationships. To reduce this risk, the sales team should make sure all customers receive follow-ups, regardless of their ranking. The team should also regularly review the results and use the models as a guide rather than relying on them completely.
